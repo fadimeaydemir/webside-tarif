@@ -1,0 +1,2912 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tribal Mutfak - Fadime Aydemir'in Lezzet Dünyası</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== GENEL STİLLER ===== */
+        :root {
+            --primary-color: #c36c32;
+            --secondary-color: #e48c4c;
+            --accent-color: #f9b384;
+            --light-color: #fff8f0;
+            --dark-color: #8b4513;
+            --text-color: #333333;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --warning-color: #ffc107;
+            --info-color: #17a2b8;
+            --gray-light: #f5f5f5;
+            --gray-medium: #e0e0e0;
+            --gray-dark: #757575;
+            --shadow-light: 0 2px 10px rgba(0, 0, 0, 0.08);
+            --shadow-medium: 0 4px 15px rgba(0, 0, 0, 0.1);
+            --shadow-heavy: 0 8px 25px rgba(0, 0, 0, 0.15);
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-color);
+            background-color: var(--light-color);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            color: var(--dark-color);
+        }
+        
+        h2 {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-color);
+            border-radius: 2px;
+        }
+        
+        h3 {
+            font-size: 1.8rem;
+            color: var(--dark-color);
+        }
+        
+        p {
+            margin-bottom: 1.2rem;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+        
+        ul, ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-light);
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .btn-accent {
+            background-color: var(--accent-color);
+            color: var(--text-color);
+        }
+        
+        .btn-success {
+            background-color: var(--success-color);
+        }
+        
+        .btn-danger {
+            background-color: var(--danger-color);
+        }
+        
+        .btn-info {
+            background-color: var(--info-color);
+        }
+        
+        .btn-large {
+            padding: 18px 40px;
+            font-size: 1.1rem;
+        }
+        
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 0.9rem;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .text-accent {
+            color: var(--accent-color);
+        }
+        
+        .text-primary {
+            color: var(--primary-color);
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        /* ===== HEADER & NAVIGATION ===== */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow-light);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0;
+        }
+        
+        .logo-text p {
+            font-size: 0.9rem;
+            color: var(--gray-dark);
+            margin-bottom: 0;
+        }
+        
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 15px;
+            background-color: var(--gray-light);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .user-info:hover {
+            background-color: var(--gray-medium);
+        }
+        
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            margin: 0;
+        }
+        
+        nav li {
+            margin-left: 30px;
+        }
+        
+        nav a {
+            font-weight: 500;
+            font-size: 1.05rem;
+            padding: 8px 0;
+            position: relative;
+        }
+        
+        nav a:hover {
+            color: var(--primary-color);
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            cursor: pointer;
+        }
+        
+        /* ===== GİRİŞ / KAYIT MODALI ===== */
+        .auth-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1100;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .auth-content {
+            background-color: white;
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 500px;
+            padding: 40px;
+            position: relative;
+            animation: modalFadeIn 0.3s ease;
+        }
+        
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--gray-medium);
+        }
+        
+        .auth-tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .auth-tab.active {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--primary-color);
+            margin-bottom: -2px;
+        }
+        
+        .auth-form {
+            display: none;
+        }
+        
+        .auth-form.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid var(--gray-medium);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(195, 108, 50, 0.1);
+        }
+        
+        .auth-modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: var(--gray-dark);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .auth-modal-close:hover {
+            color: var(--primary-color);
+        }
+        
+        /* ===== HERO BÖLÜMÜ ===== */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-4.0.3&auto=format&fit=crop&w=1365&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 180px 0 100px;
+            margin-top: 80px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            color: white;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+        }
+        
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        /* ===== TARİFLER BÖLÜMÜ ===== */
+        .recipes {
+            background-color: var(--light-color);
+        }
+        
+        .recipe-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .filter-btn {
+            padding: 10px 25px;
+            background-color: white;
+            border: 2px solid var(--gray-medium);
+            border-radius: 50px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .recipes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .recipe-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+            transition: var(--transition);
+        }
+        
+        .recipe-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .recipe-img {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .recipe-content {
+            padding: 25px;
+        }
+        
+        .recipe-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: var(--gray-dark);
+        }
+        
+        .recipe-category {
+            background-color: var(--accent-color);
+            color: var(--text-color);
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+        
+        .recipe-title {
+            margin-bottom: 15px;
+        }
+        
+        .recipe-title a:hover {
+            color: var(--primary-color);
+        }
+        
+        .recipe-desc {
+            margin-bottom: 20px;
+            color: var(--gray-dark);
+        }
+        
+        .recipe-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .recipe-author {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .author-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        /* ===== TARİF GÖNDERME BÖLÜMÜ ===== */
+        .submit-recipe {
+            background-color: white;
+        }
+        
+        .form-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 50px;
+            box-shadow: var(--shadow-light);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .ingredients-list, .instructions-list {
+            margin-top: 20px;
+        }
+        
+        .list-item {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .list-item input {
+            flex: 1;
+        }
+        
+        .remove-item-btn {
+            background-color: var(--danger-color);
+            color: white;
+            border: none;
+            width: 40px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .remove-item-btn:hover {
+            background-color: #c82333;
+        }
+        
+        .add-item-btn {
+            background-color: var(--gray-light);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+            margin-top: 10px;
+        }
+        
+        .add-item-btn:hover {
+            background-color: var(--gray-medium);
+        }
+        
+        .image-upload {
+            border: 2px dashed var(--gray-medium);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .image-upload:hover {
+            border-color: var(--primary-color);
+            background-color: rgba(195, 108, 50, 0.05);
+        }
+        
+        .image-upload i {
+            font-size: 3rem;
+            color: var(--gray-dark);
+            margin-bottom: 20px;
+        }
+        
+        .image-preview {
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .image-preview img {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: var(--border-radius);
+        }
+        
+        /* ===== ADMIN PANELİ ===== */
+        .admin-panel {
+            position: fixed;
+            top: 0;
+            right: -450px;
+            width: 450px;
+            height: 100vh;
+            background-color: white;
+            box-shadow: var(--shadow-heavy);
+            z-index: 1200;
+            transition: var(--transition);
+            padding: 30px;
+            overflow-y: auto;
+        }
+        
+        .admin-panel.active {
+            right: 0;
+        }
+        
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--gray-medium);
+        }
+        
+        .admin-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--gray-dark);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .admin-close:hover {
+            color: var(--primary-color);
+        }
+        
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background-color: var(--gray-light);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-light);
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .stat-text {
+            font-size: 0.9rem;
+            color: var(--gray-dark);
+        }
+        
+        .admin-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--gray-medium);
+        }
+        
+        .admin-tab {
+            padding: 12px 20px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+        }
+        
+        .admin-tab.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+        
+        .admin-tab-content {
+            display: none;
+        }
+        
+        .admin-tab-content.active {
+            display: block;
+        }
+        
+        .admin-section {
+            margin-bottom: 30px;
+        }
+        
+        .admin-section h4 {
+            margin-bottom: 15px;
+            color: var(--dark-color);
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--gray-medium);
+        }
+        
+        .admin-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .admin-action-btn {
+            padding: 15px;
+            background-color: var(--gray-light);
+            border: none;
+            border-radius: var(--border-radius);
+            text-align: left;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .admin-action-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .recipes-list-admin {
+            max-height: 400px;
+            overflow-y: auto;
+            margin-top: 20px;
+            padding-right: 10px;
+        }
+        
+        .recipe-item-admin {
+            background-color: var(--gray-light);
+            border-radius: var(--border-radius);
+            padding: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+        
+        .recipe-item-admin:hover {
+            background-color: var(--gray-medium);
+        }
+        
+        .recipe-item-admin h4 {
+            margin-bottom: 5px;
+        }
+        
+        .recipe-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .recipe-action-btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        
+        .edit-btn {
+            background-color: var(--info-color);
+            color: white;
+        }
+        
+        .edit-btn:hover {
+            background-color: #138496;
+        }
+        
+        .delete-btn {
+            background-color: var(--danger-color);
+            color: white;
+        }
+        
+        .delete-btn:hover {
+            background-color: #c82333;
+        }
+        
+        .user-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            background-color: var(--gray-light);
+            border-radius: var(--border-radius);
+            margin-bottom: 10px;
+        }
+        
+        .user-avatar-small {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+        
+        .user-details {
+            flex: 1;
+            margin-left: 15px;
+        }
+        
+        .user-name {
+            font-weight: 500;
+        }
+        
+        .user-email {
+            font-size: 0.85rem;
+            color: var(--gray-dark);
+        }
+        
+        .user-role {
+            padding: 4px 10px;
+            background-color: var(--accent-color);
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .user-role.admin {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 70px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-logo h3 {
+            color: white;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 25px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+            margin: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-color);
+            padding-left: 5px;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* ===== BİLDİRİMLER ===== */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: var(--border-radius);
+            color: white;
+            font-weight: 500;
+            z-index: 1300;
+            animation: slideIn 0.3s ease;
+            max-width: 350px;
+            box-shadow: var(--shadow-medium);
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .notification.success {
+            background-color: var(--success-color);
+        }
+        
+        .notification.error {
+            background-color: var(--danger-color);
+        }
+        
+        .notification.info {
+            background-color: var(--info-color);
+        }
+        
+        .notification.warning {
+            background-color: var(--warning-color);
+            color: var(--text-color);
+        }
+        
+        /* ===== RESPONSIVE TASARIM ===== */
+        @media (max-width: 992px) {
+            .admin-panel {
+                width: 400px;
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .recipes-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .admin-panel {
+                width: 100%;
+                right: -100%;
+                padding: 20px;
+            }
+            
+            .nav-right {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: var(--shadow-medium);
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            nav li {
+                margin: 10px 0;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .form-container {
+                padding: 30px 20px;
+            }
+            
+            .admin-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .recipe-item-admin {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .recipe-actions {
+                align-self: flex-end;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Bildirim Alanı -->
+    <div id="notificationArea"></div>
+    
+    <!-- Giriş/Kayıt Modali -->
+    <div class="auth-modal" id="authModal">
+        <div class="auth-content">
+            <button class="auth-modal-close" id="authModalClose">&times;</button>
+            <div class="auth-tabs">
+                <div class="auth-tab active" data-tab="login">Giriş Yap</div>
+                <div class="auth-tab" data-tab="register">Kayıt Ol</div>
+            </div>
+            
+            <form id="loginForm" class="auth-form active">
+                <div class="form-group">
+                    <label for="loginUsername">Kullanıcı Adı veya Email</label>
+                    <input type="text" id="loginUsername" class="form-control" placeholder="Kullanıcı adınızı veya emailinizi girin" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Şifre</label>
+                    <input type="password" id="loginPassword" class="form-control" placeholder="Şifrenizi girin" required>
+                </div>
+                <button type="submit" class="btn btn-large" style="width: 100%;">Giriş Yap</button>
+                
+                <div class="admin-login-info" style="margin-top: 20px; padding: 15px; background-color: #f8f9fa; border-radius: 8px; border-left: 4px solid var(--primary-color);">
+                    <h4 style="margin-bottom: 10px; color: var(--primary-color);"><n> giriş yapmak için bilgileri doldurun</h4>
+                    <div style="font-size: 0.9rem;">
+                        <p style="margin-bottom: 5px;"><strong></strong> </p>
+                        <p><strong></strong> </p>
+                    </div>
+                </div>
+                
+                <div class="text-center" style="margin-top: 20px; padding-top: 15px; border-top: 1px solid #eee;">
+                    <p style="font-size: 0.9rem; color: #666;">Yeni kullanıcılar için "Kayıt Ol" butonuna tıklayın</p>
+                </div>
+            </form>
+            
+            <form id="registerForm" class="auth-form">
+                <div class="form-group">
+                    <label for="registerName">Ad Soyad</label>
+                    <input type="text" id="registerName" class="form-control" placeholder="Adınız ve soyadınız" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email Adresi</label>
+                    <input type="email" id="registerEmail" class="form-control" placeholder="ornek@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerUsername">Kullanıcı Adı</label>
+                    <input type="text" id="registerUsername" class="form-control" placeholder="Kullanıcı adınız" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Şifre</label>
+                    <input type="password" id="registerPassword" class="form-control" placeholder="En az 6 karakter" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPasswordConfirm">Şifre Tekrar</label>
+                    <input type="password" id="registerPasswordConfirm" class="form-control" placeholder="Şifrenizi tekrar girin" required>
+                </div>
+                <button type="submit" class="btn btn-large" style="width: 100%;">Kayıt Ol</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Tribal Mutfak</h1>
+                    <p>Fadime Aydemir'in Lezzet Dünyası</p>
+                </div>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#home">Ana Sayfa</a></li>
+                    <li><a href="#recipes">Tarifler</a></li>
+                    <li><a href="#submit">Tarif Gönder</a></li>
+                    <li><a href="#" id="loginBtn">Giriş Yap</a></li>
+                    <li><a href="#" id="registerBtn">Kayıt Ol</a></li>
+                </ul>
+            </nav>
+            
+            <div class="nav-right" id="navRight">
+                <div class="user-info" id="userInfo">
+                    <div class="user-avatar" id="userAvatar">K</div>
+                    <span id="userName">Kullanıcı</span>
+                </div>
+                <button class="btn btn-danger btn-small" id="logoutBtn">Çıkış</button>
+                <button class="btn btn-accent btn-small" id="adminPanelBtn">
+                    <i class="fas fa-cog"></i> Admin
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Hero Bölümü -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Geleneksel Lezzetler Modern Dokunuşlar</h1>
+            <p>Fadime Aydemir'in özenle hazırladığı yemek tarifleri dünyasına hoş geldiniz. </p>
+            <div class="hero-btns">
+                <a href="#recipes" class="btn btn-large">Tarifleri Keşfet</a>
+                <a href="#submit" class="btn btn-large btn-accent">Tarifini Paylaş</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Tarifler Bölümü -->
+    <section class="section recipes" id="recipes">
+        <div class="container">
+            <div class="section-title">
+                <h2>Popüler Tarifler</h2>
+                <p>En çok beğenilen ve denenmiş tariflerimiz</p>
+            </div>
+            
+            <div class="recipe-filters">
+                <button class="filter-btn active" data-filter="all">Tümü</button>
+                <button class="filter-btn" data-filter="anayemek">Ana Yemek</button>
+                <button class="filter-btn" data-filter="tatli">Tatlı</button>
+                <button class="filter-btn" data-filter="corba">Çorba</button>
+                <button class="filter-btn" data-filter="salata">Salata</button>
+                <button class="filter-btn" data-filter="icecek">İçecek</button>
+            </div>
+            
+            <div class="recipes-grid" id="recipesGrid">
+                <!-- Tarifler buraya JavaScript ile eklenecek -->
+            </div>
+        </div>
+    </section>
+    
+    <!-- Tarif Gönderme Bölümü -->
+    <section class="section submit-recipe" id="submit">
+        <div class="container">
+            <div class="section-title">
+                <h2>Tarifini Paylaş</h2>
+                <p>Sen de kendi tarifini paylaş, binlerce kişiye ulaşsın</p>
+            </div>
+            
+            <div class="form-container">
+                <form id="recipeForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="recipeTitle">Tarif Adı *</label>
+                            <input type="text" id="recipeTitle" class="form-control" placeholder="Örn: Kıymalı Börek" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="recipeCategory">Kategori *</label>
+                            <select id="recipeCategory" class="form-control" required>
+                                <option value="">Kategori Seçiniz</option>
+                                <option value="anayemek">Ana Yemek</option>
+                                <option value="tatli">Tatlı</option>
+                                <option value="corba">Çorba</option>
+                                <option value="salata">Salata</option>
+                                <option value="icecek">İçecek</option>
+                                <option value="aperatif">Aperatif</option>
+                                <option value="kahvalti">Kahvaltı</option>
+                                <option value="mezeler">Mezeler</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="recipeDescription">Kısa Açıklama *</label>
+                        <textarea id="recipeDescription" class="form-control" placeholder="Tarifin kısa bir açıklamasını yazın (max 200 karakter)" required maxlength="200"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Malzemeler *</label>
+                        <div class="ingredients-list" id="ingredientsList">
+                            <div class="list-item">
+                                <input type="text" class="form-control ingredient-input" placeholder="Malzeme (örn: 2 su bardağı un)" required>
+                                <button type="button" class="remove-item-btn">&times;</button>
+                            </div>
+                        </div>
+                        <button type="button" class="add-item-btn" id="addIngredientBtn">
+                            <i class="fas fa-plus"></i> Malzeme Ekle
+                        </button>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Hazırlanışı *</label>
+                        <div class="instructions-list" id="instructionsList">
+                            <div class="list-item">
+                                <input type="text" class="form-control instruction-input" placeholder="Adım (örn: Un ve yumurtaları karıştırın)" required>
+                                <button type="button" class="remove-item-btn">&times;</button>
+                            </div>
+                        </div>
+                        <button type="button" class="add-item-btn" id="addInstructionBtn">
+                            <i class="fas fa-plus"></i> Adım Ekle
+                        </button>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Tarif Fotoğrafı *</label>
+                        <div class="image-upload" id="imageUpload">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Fotoğraf yüklemek için tıklayın veya sürükleyin</p>
+                            <p class="text-accent">Maksimum boyut: 5MB (JPG, PNG)</p>
+                        </div>
+                        <input type="file" id="recipeImage" accept="image/*" style="display: none;">
+                        <div class="image-preview" id="imagePreview">
+                            <img id="previewImage" src="" alt="Önizleme">
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-large">Tarifi Gönder</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Admin Paneli -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-header">
+            <h3>Admin Paneli</h3>
+            <button class="admin-close" id="adminClose">&times;</button>
+        </div>
+        
+        <div class="admin-stats">
+            <div class="stat-card">
+                <div class="stat-number" id="totalRecipes">0</div>
+                <div class="stat-text">Toplam Tarif</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalUsers">0</div>
+                <div class="stat-text">Kullanıcı</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="todayRecipes">0</div>
+                <div class="stat-text">Bugün Eklenen</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="pendingRecipes">0</div>
+                <div class="stat-text">Onay Bekleyen</div>
+            </div>
+        </div>
+        
+        <div class="admin-tabs">
+            <div class="admin-tab active" data-tab="recipes">Tarifler</div>
+            <div class="admin-tab" data-tab="users">Kullanıcılar</div>
+            <div class="admin-tab" data-tab="settings">Ayarlar</div>
+        </div>
+        
+        <!-- Tarifler Yönetimi -->
+        <div id="adminRecipesTab" class="admin-tab-content active">
+            <div class="admin-section">
+                <h4>Tarif İşlemleri</h4>
+                <div class="admin-actions">
+                    <button class="admin-action-btn" id="addRecipeAdminBtn">
+                        <i class="fas fa-plus"></i> Yeni Tarif Ekle
+                    </button>
+                    <button class="admin-action-btn" id="viewAllRecipesBtn">
+                        <i class="fas fa-utensils"></i> Tüm Tarifleri Gör
+                    </button>
+                    <button class="admin-action-btn" id="viewPendingRecipesBtn">
+                        <i class="fas fa-clock"></i> Onay Bekleyenler
+                    </button>
+                </div>
+            </div>
+            
+            <div class="admin-section">
+                <h4 id="recipesListTitle">Son Eklenen Tarifler</h4>
+                <div class="recipes-list-admin" id="recipesListAdmin">
+                    <!-- Tarif listesi buraya eklenecek -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Kullanıcı Yönetimi -->
+        <div id="adminUsersTab" class="admin-tab-content">
+            <div class="admin-section">
+                <h4>Kullanıcı Yönetimi</h4>
+                <div class="admin-actions">
+                    <button class="admin-action-btn" id="viewAllUsersBtn">
+                        <i class="fas fa-users"></i> Tüm Kullanıcılar
+                    </button>
+                    <button class="admin-action-btn" id="viewAdminsBtn">
+                        <i class="fas fa-user-shield"></i> Adminler
+                    </button>
+                    <button class="admin-action-btn" id="addNewUserBtn">
+                        <i class="fas fa-user-plus"></i> Yeni Kullanıcı Ekle
+                    </button>
+                </div>
+            </div>
+            
+            <div class="admin-section">
+                <h4 id="usersListTitle">Kullanıcılar</h4>
+                <div class="recipes-list-admin" id="usersListAdmin">
+                    <!-- Kullanıcı listesi buraya eklenecek -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Site Ayarları -->
+        <div id="adminSettingsTab" class="admin-tab-content">
+            <div class="admin-section">
+                <h4>Site Ayarları</h4>
+                <form id="siteSettingsForm">
+                    <div class="form-group">
+                        <label for="siteTitle">Site Başlığı</label>
+                        <input type="text" id="siteTitle" class="form-control" value="Tribal Mutfak">
+                    </div>
+                    <div class="form-group">
+                        <label for="siteSlogan">Site Sloganı</label>
+                        <input type="text" id="siteSlogan" class="form-control" value="Geleneksel Lezzetler Modern Dokunuşlar">
+                    </div>
+                    <div class="form-group">
+                        <label for="adminEmail">Admin Email</label>
+                        <input type="email" id="adminEmail" class="form-control" value="fadimecetinkaya62@gmail.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="maxRecipesPerPage">Sayfa Başına Tarif</label>
+                        <input type="number" id="maxRecipesPerPage" class="form-control" value="6" min="1" max="20">
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="autoApproveRecipes" checked> Yeni tarifleri otomatik onayla
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="allowUserRegistration" checked> Yeni kullanıcı kaydına izin ver
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-success" style="width: 100%;">Ayarları Kaydet</button>
+                </form>
+            </div>
+            
+            <div class="admin-section">
+                <h4>Bakım İşlemleri</h4>
+                <div class="admin-actions">
+                    <button class="admin-action-btn" id="clearAllDataBtn">
+                        <i class="fas fa-trash"></i> Tüm Verileri Temizle
+                    </button>
+                    <button class="admin-action-btn" id="exportDataBtn">
+                        <i class="fas fa-download"></i> Verileri Dışa Aktar
+                    </button>
+                    <button class="admin-action-btn" id="resetToDefaultBtn">
+                        <i class="fas fa-redo"></i> Varsayılana Dön
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h3>Tribal Mutfak</h3>
+                    <p>Geleneksel lezzetleri modern mutfaklarla buluşturuyoruz.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Hızlı Bağlantılar</h4>
+                    <ul>
+                        <li><a href="#home">Ana Sayfa</a></li>
+                        <li><a href="#recipes">Tarifler</a></li>
+                        <li><a href="#submit">Tarif Gönder</a></li>
+                        <li><a href="#" id="footerLoginBtn">Giriş Yap</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Kategoriler</h4>
+                    <ul>
+                        <li><a href="#" data-filter="anayemek">Ana Yemekler</a></li>
+                        <li><a href="#" data-filter="tatli">Tatlılar</a></li>
+                        <li><a href="#" data-filter="corba">Çorbalar</a></li>
+                        <li><a href="#" data-filter="salata">Salatalar</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>İletişim</h4>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> fadimecetinkaya62@gmail.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> İstanbul, Türkiye</li>
+                        <li><i class="fas fa-globe"></i> www.tribalmutfak.com</li>
+                        <li><i class="fas fa-clock"></i> </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Tribal Mutfak - Fadime Aydemir. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // ===== GENEL DEĞİŞKENLER =====
+        let currentUser = null;
+        let isAdmin = false;
+        let recipes = [];
+        let users = [];
+        let siteSettings = {};
+        
+        // Varsayılan admin hesabı (Fadime Aydemir)
+        const ADMIN_USERNAME = "fadime aydemir";
+        const ADMIN_PASSWORD = "2010bulent_";
+        
+        // ===== DOM ELEMENTLERİ =====
+        const authModal = document.getElementById('authModal');
+        const authModalClose = document.getElementById('authModalClose');
+        const loginBtn = document.getElementById('loginBtn');
+        const registerBtn = document.getElementById('registerBtn');
+        const footerLoginBtn = document.getElementById('footerLoginBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const userInfo = document.getElementById('userInfo');
+        const userName = document.getElementById('userName');
+        const userAvatar = document.getElementById('userAvatar');
+        const navRight = document.getElementById('navRight');
+        const navMenu = document.getElementById('navMenu');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const adminPanelBtn = document.getElementById('adminPanelBtn');
+        const adminPanel = document.getElementById('adminPanel');
+        const adminClose = document.getElementById('adminClose');
+        const recipeForm = document.getElementById('recipeForm');
+        const recipesGrid = document.getElementById('recipesGrid');
+        const notificationArea = document.getElementById('notificationArea');
+        const recipesListAdmin = document.getElementById('recipesListAdmin');
+        const usersListAdmin = document.getElementById('usersListAdmin');
+        const siteSettingsForm = document.getElementById('siteSettingsForm');
+        
+        // ===== SAYFA YÜKLENDİĞİNDE =====
+        document.addEventListener('DOMContentLoaded', function() {
+            // Verileri yükle
+            loadDataFromStorage();
+            
+            // Kullanıcı durumunu kontrol et
+            checkUserStatus();
+            
+            // Event listener'ları ekle
+            setupEventListeners();
+            
+            // Tarifleri yükle
+            loadRecipes();
+            
+            // Admin paneli istatistiklerini güncelle
+            updateAdminStats();
+            
+            // Sayfa başlığını güncelle
+            updatePageTitle();
+        });
+        
+        // ===== VERİLERİ YÜKLE =====
+        function loadDataFromStorage() {
+            // Site ayarlarını yükle
+            const savedSettings = localStorage.getItem('tribal_settings');
+            if (savedSettings) {
+                siteSettings = JSON.parse(savedSettings);
+            } else {
+                // Varsayılan ayarlar
+                siteSettings = {
+                    siteTitle: "Tribal Mutfak",
+                    siteSlogan: "Geleneksel Lezzetler Modern Dokunuşlar",
+                    adminEmail: "fadimecetinkaya62@gmail.com",
+                    maxRecipesPerPage: 6,
+                    autoApproveRecipes: true,
+                    allowUserRegistration: true
+                };
+                localStorage.setItem('tribal_settings', JSON.stringify(siteSettings));
+            }
+            
+            // Kullanıcıları yükle
+            const savedUsers = localStorage.getItem('tribal_users');
+            if (savedUsers) {
+                users = JSON.parse(savedUsers);
+            } else {
+                // Varsayılan kullanıcılar
+                initializeSampleUsers();
+            }
+            
+            // Tarifleri yükle
+            const savedRecipes = localStorage.getItem('tribal_recipes');
+            if (savedRecipes) {
+                recipes = JSON.parse(savedRecipes);
+            } else {
+                // Varsayılan tarifler
+                initializeSampleRecipes();
+            }
+        }
+        
+        // ===== ÖRNEK KULLANICILAR =====
+        function initializeSampleUsers() {
+            users = [
+                {
+                    id: 1,
+                    name: "Fadime Aydemir",
+                    email: "fadimecetinkaya62@gmail.com",
+                    username: ADMIN_USERNAME,
+                    password: ADMIN_PASSWORD,
+                    isAdmin: true,
+                    avatar: "FA",
+                    joinDate: "2023-01-15",
+                    recipeCount: 8,
+                    bio: "Tribal Mutfak'ın kurucusu ve ana admini. Geleneksel lezzetleri modern yorumlarla buluşturuyor."
+                },
+                {
+                    id: 2,
+                    name: "Bülent Aydemir",
+                    email: "bulent@example.com",
+                    username: "bulentaydemir",
+                    password: "bulent2023",
+                    isAdmin: true,
+                    avatar: "BA",
+                    joinDate: "2023-02-20",
+                    recipeCount: 3,
+                    bio: "Sistem yöneticisi ve teknik destek."
+                },
+                {
+                    id: 3,
+                    name: "Zeynep Kaya",
+                    email: "zeynep@example.com",
+                    username: "zeynepkaya",
+                    password: "zeynep123",
+                    isAdmin: false,
+                    avatar: "ZK",
+                    joinDate: "2023-03-10",
+                    recipeCount: 5,
+                    bio: "Ev hanımı ve yemek blog yazarı."
+                },
+                {
+                    id: 4,
+                    name: "Mehmet Yılmaz",
+                    email: "mehmet@example.com",
+                    username: "mehmetyilmaz",
+                    password: "mehmet123",
+                    isAdmin: false,
+                    avatar: "MY",
+                    joinDate: "2023-04-05",
+                    recipeCount: 2,
+                    bio: "Amatör şef ve yemek meraklısı."
+                },
+                {
+                    id: 5,
+                    name: "Ayşe Demir",
+                    email: "ayse@example.com",
+                    username: "aysedemir",
+                    password: "ayse123",
+                    isAdmin: false,
+                    avatar: "AD",
+                    joinDate: "2023-05-15",
+                    recipeCount: 4,
+                    bio: "Pastacı ve tatlı uzmanı."
+                },
+                {
+                    id: 6,
+                    name: "Can Şahin",
+                    email: "can@example.com",
+                    username: "cansahin",
+                    password: "can123",
+                    isAdmin: false,
+                    avatar: "CŞ",
+                    joinDate: "2023-06-22",
+                    recipeCount: 1,
+                    bio: "Yeni başlayan aşçı ve food blogger."
+                }
+            ];
+            
+            localStorage.setItem('tribal_users', JSON.stringify(users));
+        }
+        
+        // ===== ÖRNEK TARİFLER =====
+        function initializeSampleRecipes() {
+            recipes = [
+                {
+                    id: 1,
+                    title: "Kıymalı Börek",
+                    description: "Çıtır çıtır yufkalarla hazırlanan nefis kıymalı börek",
+                    category: "anayemek",
+                    ingredients: ["6 yufka", "500g kıyma", "2 soğan", "2 yemek kaşığı salça", "Yarım demet maydanoz", "1 çay bardağı sıvı yağ", "Tuz, karabiber, pul biber"],
+                    instructions: ["Kıyma harcını hazırlayın", "Yufkaların arasına harcı yayın", "Böreği sarın", "Fırına verin", "Kızardıktan sonra servis yapın"],
+                    image: "https://images.unsplash.com/photo-1563245372-f21724e3856d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80",
+                    author: "Fadime Aydemir",
+                    authorId: 1,
+                    authorAvatar: "FA",
+                    date: "2023-10-15",
+                    likes: 124,
+                    approved: true
+                },
+                {
+                    id: 2,
+                    title: "Fırında Kabak Tatlısı",
+                    description: "Şerbetli tatlı sevenler için nefis bir tarif",
+                    category: "tatli",
+                    ingredients: ["3 orta boy kabak", "2 su bardağı şeker", "1 su bardağı su", "1 çay kaşığı limon suyu", "1 çay bardağı ceviz", "Tarçın"],
+                    instructions: ["Kabakları dilimleyin", "Şerbeti hazırlayın", "Kabakları fırında pişirin", "Üzerine şerbeti dökün", "Ceviz ve tarçınla süsleyin"],
+                    image: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1348&q=80",
+                    author: "Zeynep Kaya",
+                    authorId: 3,
+                    authorAvatar: "ZK",
+                    date: "2023-10-10",
+                    likes: 89,
+                    approved: true
+                },
+                {
+                    id: 3,
+                    title: "Mercimek Çorbası",
+                    description: "Anne eli değmiş gibi lezzetli mercimek çorbası",
+                    category: "corba",
+                    ingredients: ["1 su bardağı kırmızı mercimek", "1 soğan", "1 havuç", "1 patates", "2 yemek kaşığı zeytinyağı", "1 tatlı kaşığı tuz", "1 çay kaşığı kimyon"],
+                    instructions: ["Mercimeği yıkayın", "Sebzeleri doğrayın", "Tencereye alıp su ekleyin", "Kaynayıncaya kadar pişirin", "Blendırdan geçirip servis yapın"],
+                    image: "https://images.unsplash.com/photo-1547592166-23ac45744acd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1351&q=80",
+                    author: "Fadime Aydemir",
+                    authorId: 1,
+                    authorAvatar: "FA",
+                    date: "2023-10-05",
+                    likes: 156,
+                    approved: true
+                },
+                {
+                    id: 4,
+                    title: "Çoban Salata",
+                    description: "Taze sebzelerle hazırlanan nefis bir salata",
+                    category: "salata",
+                    ingredients: ["2 domates", "1 salatalık", "1 yeşil biber", "1 kırmızı soğan", "Yarım demet maydanoz", "3 yemek kaşığı zeytinyağı", "1 limon", "Tuz"],
+                    instructions: ["Tüm sebzeleri küp küp doğrayın", "Maydanozu ince kıyın", "Zeytinyağı ve limonu ekleyin", "Tuzla tatlandırın", "İyice karıştırın"],
+                    image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1180&q=80",
+                    author: "Mehmet Yılmaz",
+                    authorId: 4,
+                    authorAvatar: "MY",
+                    date: "2023-10-01",
+                    likes: 67,
+                    approved: true
+                },
+                {
+                    id: 5,
+                    title: "Nane Limonata",
+                    description: "Yaz günleri için ferahlatıcı bir içecek",
+                    category: "icecek",
+                    ingredients: ["5 limon", "1 su bardağı şeker", "1 litre su", "1 demet taze nane", "Buz"],
+                    instructions: ["Limonların suyunu sıkın", "Şekeri eritin", "Naneleri ekleyin", "Buzla servis yapın"],
+                    image: "https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1182&q=80",
+                    author: "Ayşe Demir",
+                    authorId: 5,
+                    authorAvatar: "AD",
+                    date: "2023-09-28",
+                    likes: 42,
+                    approved: true
+                },
+                {
+                    id: 6,
+                    title: "Karnıyarık",
+                    description: "Patlıcanın en güzel hallerinden biri",
+                    category: "anayemek",
+                    ingredients: ["6 küçük patlıcan", "250g kıyma", "2 soğan", "2 domates", "2 yeşil biber", "3 diş sarımsak", "2 yemek kaşığı sıvı yağ", "Tuz, karabiber"],
+                    instructions: ["Patlıcanları alacalı soyarak kızartın", "Kıyma harcını hazırlayın", "Patlıcanları ortadan yarıp içini doldurun", "Fırında pişirin", "Sıcak servis yapın"],
+                    image: "https://images.unsplash.com/photo-1594041680534-e8c8cdebd659?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80",
+                    author: "Can Şahin",
+                    authorId: 6,
+                    authorAvatar: "CŞ",
+                    date: "2023-09-25",
+                    likes: 93,
+                    approved: true
+                }
+            ];
+            
+            localStorage.setItem('tribal_recipes', JSON.stringify(recipes));
+        }
+        
+        // ===== EVENT LISTENER'LARI KUR =====
+        function setupEventListeners() {
+            // Giriş/Kayıt modalı
+            loginBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                showAuthModal('login');
+            });
+            
+            registerBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                showAuthModal('register');
+            });
+            
+            footerLoginBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                showAuthModal('login');
+            });
+            
+            authModalClose.addEventListener('click', function() {
+                hideAuthModal();
+            });
+            
+            // Modal dışına tıklanınca kapat
+            window.addEventListener('click', function(e) {
+                if (e.target === authModal) {
+                    hideAuthModal();
+                }
+            });
+            
+            // Auth tab'ları
+            document.querySelectorAll('.auth-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabName = this.getAttribute('data-tab');
+                    switchAuthTab(tabName);
+                });
+            });
+            
+            // Giriş formu
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                loginUser();
+            });
+            
+            // Kayıt formu
+            document.getElementById('registerForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                registerUser();
+            });
+            
+            // Çıkış yap
+            logoutBtn.addEventListener('click', logoutUser);
+            
+            // Mobil menü
+            mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+            
+            // Admin paneli
+            adminPanelBtn.addEventListener('click', toggleAdminPanel);
+            adminClose.addEventListener('click', toggleAdminPanel);
+            
+            // Admin tab'ları
+            document.querySelectorAll('.admin-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabName = this.getAttribute('data-tab');
+                    switchAdminTab(tabName);
+                });
+            });
+            
+            // Tarif formu
+            recipeForm.addEventListener('submit', submitRecipe);
+            
+            // Malzeme ekle
+            document.getElementById('addIngredientBtn').addEventListener('click', function() {
+                addListItem('ingredientsList', 'ingredient-input', 'Malzeme (örn: 2 su bardağı un)');
+            });
+            
+            // Adım ekle
+            document.getElementById('addInstructionBtn').addEventListener('click', function() {
+                addListItem('instructionsList', 'instruction-input', 'Adım (örn: Un ve yumurtaları karıştırın)');
+            });
+            
+            // Resim yükleme
+            document.getElementById('imageUpload').addEventListener('click', function() {
+                document.getElementById('recipeImage').click();
+            });
+            
+            document.getElementById('recipeImage').addEventListener('change', function(e) {
+                previewImage(e.target.files[0]);
+            });
+            
+            // Filtre butonları
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const filter = this.getAttribute('data-filter');
+                    filterRecipes(filter);
+                    
+                    // Aktif butonu güncelle
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Footer'daki kategori linkleri
+            document.querySelectorAll('.footer-links a[data-filter]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const filter = this.getAttribute('data-filter');
+                    
+                    // Tarifler bölümüne scroll yap
+                    document.querySelector('#recipes').scrollIntoView({ behavior: 'smooth' });
+                    
+                    // Filtreyi uygula
+                    setTimeout(() => {
+                        filterRecipes(filter);
+                        
+                        // Aktif butonu güncelle
+                        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                        document.querySelector(`.filter-btn[data-filter="${filter}"]`).classList.add('active');
+                    }, 500);
+                });
+            });
+            
+            // Admin action butonları
+            document.getElementById('addRecipeAdminBtn').addEventListener('click', function() {
+                document.querySelector('#submit').scrollIntoView({ behavior: 'smooth' });
+                toggleAdminPanel();
+            });
+            
+            document.getElementById('viewAllRecipesBtn').addEventListener('click', function() {
+                loadRecipesForAdmin('all');
+                document.getElementById('recipesListTitle').textContent = 'Tüm Tarifler';
+            });
+            
+            document.getElementById('viewPendingRecipesBtn').addEventListener('click', function() {
+                loadRecipesForAdmin('pending');
+                document.getElementById('recipesListTitle').textContent = 'Onay Bekleyen Tarifler';
+            });
+            
+            document.getElementById('viewAllUsersBtn').addEventListener('click', function() {
+                loadUsersForAdmin('all');
+                document.getElementById('usersListTitle').textContent = 'Tüm Kullanıcılar';
+            });
+            
+            document.getElementById('viewAdminsBtn').addEventListener('click', function() {
+                loadUsersForAdmin('admins');
+                document.getElementById('usersListTitle').textContent = 'Admin Kullanıcılar';
+            });
+            
+            document.getElementById('addNewUserBtn').addEventListener('click', function() {
+                showAddUserModal();
+            });
+            
+            // Site ayarları formu
+            siteSettingsForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                saveSiteSettings();
+            });
+            
+            // Bakım işlemleri
+            document.getElementById('clearAllDataBtn').addEventListener('click', function() {
+                if (confirm('TÜM verileri silmek istediğinize emin misiniz? Bu işlem geri alınamaz!')) {
+                    clearAllData();
+                }
+            });
+            
+            document.getElementById('exportDataBtn').addEventListener('click', exportData);
+            document.getElementById('resetToDefaultBtn').addEventListener('click', resetToDefault);
+            
+            // Admin panel dışına tıklanınca kapat
+            window.addEventListener('click', function(e) {
+                if (!adminPanel.contains(e.target) && e.target !== adminPanelBtn && !adminPanelBtn.contains(e.target)) {
+                    adminPanel.classList.remove('active');
+                }
+            });
+            
+            // Kullanıcı bilgilerine tıklanınca
+            userInfo.addEventListener('click', function() {
+                if (currentUser) {
+                    showUserProfileModal();
+                }
+            });
+        }
+        
+        // ===== KULLANICI İŞLEMLERİ =====
+        function checkUserStatus() {
+            const savedUser = localStorage.getItem('tribal_current_user');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                updateUserUI();
+                
+                // Admin mi kontrol et
+                if (currentUser.username === ADMIN_USERNAME || currentUser.email === "fadimecetinkaya62@gmail.com" || currentUser.isAdmin) {
+                    isAdmin = true;
+                    adminPanelBtn.classList.remove('hidden');
+                }
+            } else {
+                // Kullanıcı giriş yapmamış
+                navRight.classList.add('hidden');
+                navMenu.classList.remove('hidden');
+            }
+        }
+        
+        function updateUserUI() {
+            if (currentUser) {
+                userName.textContent = currentUser.name;
+                userAvatar.textContent = currentUser.avatar;
+                
+                // Kullanıcı giriş yapmış
+                navRight.classList.remove('hidden');
+                navMenu.classList.add('hidden');
+            } else {
+                // Kullanıcı giriş yapmamış
+                navRight.classList.add('hidden');
+                navMenu.classList.remove('hidden');
+            }
+        }
+        
+        function showAuthModal(tab) {
+            authModal.style.display = 'flex';
+            switchAuthTab(tab);
+        }
+        
+        function hideAuthModal() {
+            authModal.style.display = 'none';
+        }
+        
+        function switchAuthTab(tabName) {
+            // Tüm tab'ları ve form'ları deaktif et
+            document.querySelectorAll('.auth-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.auth-form').forEach(form => {
+                form.classList.remove('active');
+            });
+            
+            // Seçili tab'ı ve form'u aktif et
+            document.querySelector(`.auth-tab[data-tab="${tabName}"]`).classList.add('active');
+            document.getElementById(`${tabName}Form`).classList.add('active');
+        }
+        
+        function loginUser() {
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Kullanıcıyı bul
+            const user = users.find(u => 
+                (u.username.toLowerCase() === username.toLowerCase() || u.email.toLowerCase() === username.toLowerCase()) && 
+                u.password === password
+            );
+            
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('tribal_current_user', JSON.stringify(user));
+                updateUserUI();
+                hideAuthModal();
+                
+                // Admin mi kontrol et
+                if (user.username === ADMIN_USERNAME || user.email === "fadimecetinkaya62@gmail.com" || user.isAdmin) {
+                    isAdmin = true;
+                    adminPanelBtn.classList.remove('hidden');
+                    showNotification(`Hoş geldiniz admin ${user.name}!`, 'success');
+                } else {
+                    showNotification(`Hoş geldiniz ${user.name}!`, 'success');
+                }
+                
+                // Formları temizle
+                document.getElementById('loginForm').reset();
+            } else {
+                showNotification('Kullanıcı adı veya şifre hatalı!', 'error');
+            }
+        }
+        
+        function registerUser() {
+            // Kayıt izni kontrolü
+            if (!siteSettings.allowUserRegistration) {
+                showNotification('Yeni kullanıcı kaydı şu anda kapalıdır.', 'error');
+                return;
+            }
+            
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const username = document.getElementById('registerUsername').value;
+            const password = document.getElementById('registerPassword').value;
+            const passwordConfirm = document.getElementById('registerPasswordConfirm').value;
+            
+            // Validasyon
+            if (password !== passwordConfirm) {
+                showNotification('Şifreler eşleşmiyor!', 'error');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showNotification('Şifre en az 6 karakter olmalıdır!', 'error');
+                return;
+            }
+            
+            if (users.some(u => u.email.toLowerCase() === email.toLowerCase())) {
+                showNotification('Bu email adresi zaten kayıtlı!', 'error');
+                return;
+            }
+            
+            if (users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+                showNotification('Bu kullanıcı adı zaten alınmış!', 'error');
+                return;
+            }
+            
+            // Yeni kullanıcı oluştur
+            const newUser = {
+                id: users.length > 0 ? Math.max(...users.map(u => u.id)) + 1 : 1,
+                name: name,
+                email: email,
+                username: username,
+                password: password,
+                isAdmin: false,
+                avatar: name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2),
+                joinDate: new Date().toISOString().split('T')[0],
+                recipeCount: 0,
+                bio: "Yeni Tribal Mutfak üyesi"
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('tribal_users', JSON.stringify(users));
+            
+            // Otomatik giriş yap
+            currentUser = newUser;
+            localStorage.setItem('tribal_current_user', JSON.stringify(newUser));
+            updateUserUI();
+            hideAuthModal();
+            
+            showNotification(`Hoş geldiniz ${name}! Kaydınız başarıyla oluşturuldu.`, 'success');
+            
+            // Formu temizle
+            document.getElementById('registerForm').reset();
+            
+            // Admin paneli istatistiklerini güncelle
+            updateAdminStats();
+        }
+        
+        function logoutUser() {
+            currentUser = null;
+            isAdmin = false;
+            localStorage.removeItem('tribal_current_user');
+            updateUserUI();
+            adminPanelBtn.classList.add('hidden');
+            adminPanel.classList.remove('active');
+            
+            showNotification('Başarıyla çıkış yaptınız.', 'info');
+        }
+        
+        function showUserProfileModal() {
+            // Profil modalı oluştur
+            const modal = document.createElement('div');
+            modal.className = 'auth-modal';
+            modal.style.display = 'flex';
+            modal.innerHTML = `
+                <div class="auth-content" style="max-width: 500px;">
+                    <button class="auth-modal-close close-profile-modal">&times;</button>
+                    <h2>Profil Bilgileri</h2>
+                    <div style="text-align: center; margin-bottom: 30px;">
+                        <div class="user-avatar" style="width: 80px; height: 80px; font-size: 1.5rem; margin: 0 auto 15px; background-color: var(--primary-color); color: white; display: flex; align-items: center; justify-content: center; border-radius: 50%;">
+                            ${currentUser.avatar}
+                        </div>
+                        <h3>${currentUser.name}</h3>
+                        <p>${currentUser.email}</p>
+                        <div style="margin-top: 10px;">
+                            <span class="user-role ${currentUser.isAdmin ? 'admin' : ''}" style="padding: 4px 12px; background-color: ${currentUser.isAdmin ? 'var(--primary-color)' : 'var(--accent-color)'}; color: ${currentUser.isAdmin ? 'white' : 'var(--text-color)'}; border-radius: 50px; font-size: 0.8rem; font-weight: 500;">
+                                ${currentUser.isAdmin ? 'ADMIN' : 'KULLANICI'}
+                            </span>
+                        </div>
+                    </div>
+                    <div style="background-color: #f8f9fa; padding: 20px; border-radius: 12px; margin-bottom: 25px;">
+                        <div style="display: flex; justify-content: space-around; text-align: center;">
+                            <div>
+                                <div style="font-size: 1.5rem; font-weight: bold; color: var(--primary-color);">
+                                    ${getUserRecipeCount(currentUser.id)}
+                                </div>
+                                <div style="font-size: 0.9rem; color: #666;">Tarif</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 1.5rem; font-weight: bold; color: var(--primary-color);">
+                                    ${currentUser.joinDate}
+                                </div>
+                                <div style="font-size: 0.9rem; color: #666;">Katılma Tarihi</div>
+                            </div>
+                        </div>
+                    </div>
+                    ${currentUser.bio ? `<p style="text-align: center; font-style: italic; color: #666; margin-bottom: 20px;">"${currentUser.bio}"</p>` : ''}
+                    ${!currentUser.isAdmin ? `
+                    <button class="btn btn-danger" id="deleteAccountBtn" style="width: 100%; margin-top: 10px;">
+                        <i class="fas fa-trash"></i> Hesabımı Sil
+                    </button>
+                    ` : ''}
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            // Event listener'ları ekle
+            modal.querySelector('.close-profile-modal').addEventListener('click', function() {
+                document.body.removeChild(modal);
+            });
+            
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    document.body.removeChild(modal);
+                }
+            });
+            
+            // Hesap silme butonu
+            const deleteBtn = modal.querySelector('#deleteAccountBtn');
+            if (deleteBtn) {
+                deleteBtn.addEventListener('click', function() {
+                    if (confirm('Hesabınızı silmek istediğinize emin misiniz? Bu işlem geri alınamaz!')) {
+                        deleteUserAccount(currentUser.id);
+                        document.body.removeChild(modal);
+                        logoutUser();
+                    }
+                });
+            }
+        }
+        
+        function getUserRecipeCount(userId) {
+            return recipes.filter(recipe => recipe.authorId === userId).length;
+        }
+        
+        function deleteUserAccount(userId) {
+            // Ana admini (Fadime Aydemir) silmeyi engelle
+            if (userId === 1) {
+                showNotification('Ana admin hesabı silinemez!', 'error');
+                return;
+            }
+            
+            // Kullanıcıyı sil
+            users = users.filter(user => user.id !== userId);
+            localStorage.setItem('tribal_users', JSON.stringify(users));
+            
+            // Kullanıcının tariflerini sil
+            recipes = recipes.filter(recipe => recipe.authorId !== userId);
+            localStorage.setItem('tribal_recipes', JSON.stringify(recipes));
+            
+            showNotification('Hesabınız başarıyla silindi.', 'success');
+            loadRecipes();
+            updateAdminStats();
+        }
+        
+        function showAddUserModal() {
+            // Yeni kullanıcı ekleme modalı
+            const modal = document.createElement('div');
+            modal.className = 'auth-modal';
+            modal.style.display = 'flex';
+            modal.innerHTML = `
+                <div class="auth-content" style="max-width: 500px;">
+                    <button class="auth-modal-close close-add-user-modal">&times;</button>
+                    <h2>Yeni Kullanıcı Ekle</h2>
+                    <form id="addUserForm">
+                        <div class="form-group">
+                            <label for="addUserName">Ad Soyad *</label>
+                            <input type="text" id="addUserName" class="form-control" placeholder="Ad soyad" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="addUserEmail">Email Adresi *</label>
+                            <input type="email" id="addUserEmail" class="form-control" placeholder="ornek@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="addUserUsername">Kullanıcı Adı *</label>
+                            <input type="text" id="addUserUsername" class="form-control" placeholder="Kullanıcı adı" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="addUserPassword">Şifre *</label>
+                            <input type="password" id="addUserPassword" class="form-control" placeholder="En az 6 karakter" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="addUserIsAdmin">Yetki</label>
+                            <select id="addUserIsAdmin" class="form-control">
+                                <option value="false">Normal Kullanıcı</option>
+                                <option value="true">Admin</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-success" style="width: 100%;">Kullanıcı Ekle</button>
+                    </form>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            // Event listener'ları ekle
+            modal.querySelector('.close-add-user-modal').addEventListener('click', function() {
+                document.body.removeChild(modal);
+            });
+            
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    document.body.removeChild(modal);
+                }
+            });
+            
+            // Form submit
+            modal.querySelector('#addUserForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                addNewUserFromForm();
+                document.body.removeChild(modal);
+            });
+        }
+        
+        function addNewUserFromForm() {
+            const name = document.getElementById('addUserName').value;
+            const email = document.getElementById('addUserEmail').value;
+            const username = document.getElementById('addUserUsername').value;
+            const password = document.getElementById('addUserPassword').value;
+            const isAdmin = document.getElementById('addUserIsAdmin').value === 'true';
+            
+            // Validasyon
+            if (users.some(u => u.email.toLowerCase() === email.toLowerCase())) {
+                showNotification('Bu email adresi zaten kayıtlı!', 'error');
+                return;
+            }
+            
+            if (users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+                showNotification('Bu kullanıcı adı zaten alınmış!', 'error');
+                return;
+            }
+            
+            // Yeni kullanıcı oluştur
+            const newUser = {
+                id: users.length > 0 ? Math.max(...users.map(u => u.id)) + 1 : 1,
+                name: name,
+                email: email,
+                username: username,
+                password: password,
+                isAdmin: isAdmin,
+                avatar: name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2),
+                joinDate: new Date().toISOString().split('T')[0],
+                recipeCount: 0,
+                bio: isAdmin ? "Sistem yöneticisi" : "Tribal Mutfak üyesi"
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('tribal_users', JSON.stringify(users));
+            
+            showNotification(`Kullanıcı başarıyla eklendi: ${name}`, 'success');
+            loadUsersForAdmin('all');
+            updateAdminStats();
+        }
+        
+        // ===== TARİF İŞLEMLERİ =====
+        function loadRecipes() {
+            // Onaylı tarifleri göster
+            displayRecipes(recipes.filter(recipe => recipe.approved));
+        }
+        
+        function displayRecipes(recipesToDisplay) {
+            recipesGrid.innerHTML = '';
+            
+            if (recipesToDisplay.length === 0) {
+                recipesGrid.innerHTML = '<div class="text-center" style="grid-column: 1/-1; padding: 50px;"><h3>Bu kategoride tarif bulunamadı.</h3></div>';
+                return;
+            }
+            
+            // Sayfa başına tarif sayısını kontrol et
+            const maxRecipes = siteSettings.maxRecipesPerPage || 6;
+            const limitedRecipes = recipesToDisplay.slice(0, maxRecipes);
+            
+            limitedRecipes.forEach(recipe => {
+                const recipeCard = document.createElement('div');
+                recipeCard.className = 'recipe-card';
+                recipeCard.innerHTML = `
+                    <img src="${recipe.image}" alt="${recipe.title}" class="recipe-img">
+                    <div class="recipe-content">
+                        <div class="recipe-meta">
+                            <span><i class="far fa-clock"></i> ${recipe.date}</span>
+                            <span><i class="far fa-heart"></i> ${recipe.likes}</span>
+                        </div>
+                        <div class="recipe-category">${getCategoryName(recipe.category)}</div>
+                        <h3 class="recipe-title"><a href="#">${recipe.title}</a></h3>
+                        <p class="recipe-desc">${recipe.description}</p>
+                        <div class="recipe-footer">
+                            <div class="recipe-author">
+                                <div class="author-avatar">${recipe.authorAvatar}</div>
+                                <span>${recipe.author}</span>
+                            </div>
+                            <button class="btn btn-accent view-recipe-btn" data-id="${recipe.id}">Tarifi Gör</button>
+                        </div>
+                    </div>
+                `;
+                
+                recipesGrid.appendChild(recipeCard);
+            });
+            
+            // Tarif gör butonlarına event listener ekle
+            document.querySelectorAll('.view-recipe-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const recipeId = parseInt(this.getAttribute('data-id'));
+                    viewRecipe(recipeId);
+                });
+            });
+        }
+        
+        function filterRecipes(category) {
+            if (category === 'all') {
+                displayRecipes(recipes.filter(recipe => recipe.approved));
+            } else {
+                const filteredRecipes = recipes.filter(recipe => 
+                    recipe.category === category && recipe.approved
+                );
+                displayRecipes(filteredRecipes);
+            }
+        }
+        
+        function getCategoryName(category) {
+            const categories = {
+                'anayemek': 'Ana Yemek',
+                'tatli': 'Tatlı',
+                'corba': 'Çorba',
+                'salata': 'Salata',
+                'icecek': 'İçecek',
+                'aperatif': 'Aperatif',
+                'kahvalti': 'Kahvaltı',
+                'mezeler': 'Mezeler'
+            };
+            return categories[category] || 'Diğer';
+        }
+        
+        function submitRecipe(e) {
+            e.preventDefault();
+            
+            // Kullanıcı giriş yapmış mı kontrol et
+            if (!currentUser) {
+                showNotification('Tarif göndermek için giriş yapmalısınız!', 'error');
+                showAuthModal('login');
+                return;
+            }
+            
+            // Form verilerini al
+            const title = document.getElementById('recipeTitle').value;
+            const category = document.getElementById('recipeCategory').value;
+            const description = document.getElementById('recipeDescription').value;
+            const imageFile = document.getElementById('recipeImage').files[0];
+            
+            // Malzemeleri al
+            const ingredients = [];
+            document.querySelectorAll('.ingredient-input').forEach(input => {
+                if (input.value.trim() !== '') {
+                    ingredients.push(input.value.trim());
+                }
+            });
+            
+            // Adımları al
+            const instructions = [];
+            document.querySelectorAll('.instruction-input').forEach(input => {
+                if (input.value.trim() !== '') {
+                    instructions.push(input.value.trim());
+                }
+            });
+            
+            // Validasyon
+            if (!title || !category || !description || ingredients.length === 0 || instructions.length === 0) {
+                showNotification('Lütfen tüm zorunlu alanları doldurun!', 'error');
+                return;
+            }
+            
+            // Resim yüklendi mi kontrol et
+            if (!imageFile) {
+                showNotification('Lütfen tarif fotoğrafı yükleyin!', 'error');
+                return;
+            }
+            
+            // Yeni tarif oluştur
+            const newRecipe = {
+                id: recipes.length > 0 ? Math.max(...recipes.map(r => r.id)) + 1 : 1,
+                title: title,
+                description: description,
+                category: category,
+                ingredients: ingredients,
+                instructions: instructions,
+                image: URL.createObjectURL(imageFile),
+                author: currentUser.name,
+                authorId: currentUser.id,
+                authorAvatar: currentUser.avatar,
+                date: new Date().toISOString().split('T')[0],
+                likes: 0,
+                approved: isAdmin || siteSettings.autoApproveRecipes
+            };
+            
+            // Tarifi listeye ekle
+            recipes.push(newRecipe);
+            localStorage.setItem('tribal_recipes', JSON.stringify(recipes));
+            
+            // Kullanıcının tarif sayısını güncelle
+            const userIndex = users.findIndex(u => u.id === currentUser.id);
+            if (userIndex !== -1) {
+                users[userIndex].recipeCount = getUserRecipeCount(currentUser.id);
+                localStorage.setItem('tribal_users', JSON.stringify(users));
+            }
+            
+            // Formu temizle
+            recipeForm.reset();
+            document.getElementById('ingredientsList').innerHTML = `
+                <div class="list-item">
+                    <input type="text" class="form-control ingredient-input" placeholder="Malzeme (örn: 2 su bardağı un)" required>
+                    <button type="button" class="remove-item-btn">&times;</button>
+                </div>
+            `;
+            document.getElementById('instructionsList').innerHTML = `
+                <div class="list-item">
+                    <input type="text" class="form-control instruction-input" placeholder="Adım (örn: Un ve yumurtaları karıştırın)" required>
+                    <button type="button" class="remove-item-btn">&times;</button>
+                </div>
+            `;
+            document.getElementById('imagePreview').style.display = 'none';
+            document.getElementById('previewImage').src = '';
+            
+            // Admin paneli istatistiklerini güncelle
+            updateAdminStats();
+            
+            // Bildirim göster
+            if (newRecipe.approved) {
+                showNotification('Tarifiniz başarıyla eklendi!', 'success');
+                // Tarifleri yenile
+                loadRecipes();
+            } else {
+                showNotification('Tarifiniz başarıyla gönderildi! Admin onayından sonra yayınlanacak.', 'success');
+            }
+        }
+        
+        function addListItem(listId, inputClass, placeholder) {
+            const list = document.getElementById(listId);
+            const newItem = document.createElement('div');
+            newItem.className = 'list-item';
+            newItem.innerHTML = `
+                <input type="text" class="form-control ${inputClass}" placeholder="${placeholder}" required>
+                <button type="button" class="remove-item-btn">&times;</button>
+            `;
+            list.appendChild(newItem);
+            
+            // Kaldır butonuna event listener ekle
+            newItem.querySelector('.remove-item-btn').addEventListener('click', function() {
+                if (list.children.length > 1) {
+                    list.removeChild(newItem);
+                }
+            });
+        }
+        
+        function previewImage(file) {
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('previewImage').src = e.target.result;
+                    document.getElementById('imagePreview').style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        function viewRecipe(recipeId) {
+            const recipe = recipes.find(r => r.id === recipeId);
+            if (!recipe) return;
+            
+            // Modal oluştur
+            const modal = document.createElement('div');
+            modal.className = 'auth-modal';
+            modal.style.display = 'flex';
+            modal.innerHTML = `
+                <div class="auth-content" style="max-width: 800px;">
+                    <button class="auth-modal-close close-recipe-modal">&times;</button>
+                    <h2>${recipe.title}</h2>
+                    <div style="display: flex; gap: 20px; margin-bottom: 30px; align-items: center; flex-wrap: wrap;">
+                        <div class="recipe-category">${getCategoryName(recipe.category)}</div>
+                        <span><i class="far fa-clock"></i> ${recipe.date}</span>
+                        <span><i class="far fa-heart"></i> ${recipe.likes} beğeni</span>
+                    </div>
+                    <img src="${recipe.image}" alt="${recipe.title}" class="modal-recipe-img" style="width:100%; height:300px; object-fit:cover; border-radius:12px; margin-bottom:30px;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
+                        <div>
+                            <h3>Malzemeler</h3>
+                            <ul>
+                                ${recipe.ingredients.map(ing => `<li>${ing}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <div>
+                            <h3>Hazırlanışı</h3>
+                            <ol>
+                                ${recipe.instructions.map((inst, i) => `<li>${inst}</li>`).join('')}
+                            </ol>
+                        </div>
+                    </div>
+                    <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee; display: flex; justify-content: space-between; align-items: center;">
+                        <div class="recipe-author">
+                            <div class="author-avatar">${recipe.authorAvatar}</div>
+                            <div>
+                                <div style="font-weight: 500;">${recipe.author}</div>
+                                <div style="font-size: 0.9rem; color: #777;">Tarif Sahibi</div>
+                            </div>
+                        </div>
+                        ${isAdmin ? `<button class="btn btn-danger delete-recipe-btn" data-id="${recipe.id}">Tarifi Sil</button>` : ''}
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            // Event listener'ları ekle
+            modal.querySelector('.close-recipe-modal').addEventListener('click', function() {
+                document.body.removeChild(modal);
+            });
+            
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    document.body.removeChild(modal);
+                }
+            });
+            
+            // Sil butonu (admin için)
+            const deleteBtn = modal.querySelector('.delete-recipe-btn');
+            if (deleteBtn) {
+                deleteBtn.addEventListener('click', function() {
+                    if (confirm('Bu tarifi silmek istediğinize emin misiniz?')) {
+                        deleteRecipe(recipeId);
+                        document.body.removeChild(modal);
+                        loadRecipes();
+                        updateAdminStats();
+                    }
+                });
+            }
+        }
+        
+        function deleteRecipe(recipeId) {
+            // Tarifin yazarının tarif sayısını güncelle
+            const recipe = recipes.find(r => r.id === recipeId);
+            if (recipe) {
+                const userIndex = users.findIndex(u => u.id === recipe.authorId);
+                if (userIndex !== -1) {
+                    users[userIndex].recipeCount = Math.max(0, users[userIndex].recipeCount - 1);
+                    localStorage.setItem('tribal_users', JSON.stringify(users));
+                }
+            }
+            
+            // Tarifi sil
+            recipes = recipes.filter(recipe => recipe.id !== recipeId);
+            localStorage.setItem('tribal_recipes', JSON.stringify(recipes));
+            showNotification('Tarif başarıyla silindi!', 'success');
+        }
+        
+        // ===== ADMIN İŞLEMLERİ =====
+        function toggleAdminPanel() {
+            adminPanel.classList.toggle('active');
+            
+            if (adminPanel.classList.contains('active')) {
+                updateAdminStats();
+                loadRecipesForAdmin('all');
+                loadSiteSettingsForm();
+            }
+        }
+        
+        function switchAdminTab(tabName) {
+            // Tüm tab'ları deaktif et
+            document.querySelectorAll('.admin-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.admin-tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Seçili tab'ı aktif et
+            document.querySelector(`.admin-tab[data-tab="${tabName}"]`).classList.add('active');
+            document.getElementById(`admin${tabName.charAt(0).toUpperCase() + tabName.slice(1)}Tab`).classList.add('active');
+        }
+        
+        function updateAdminStats() {
+            const totalRecipes = recipes.length;
+            const totalUsers = users.length;
+            const today = new Date().toISOString().split('T')[0];
+            const todayRecipes = recipes.filter(recipe => recipe.date === today).length;
+            const pendingRecipes = recipes.filter(recipe => !recipe.approved).length;
+            
+            document.getElementById('totalRecipes').textContent = totalRecipes;
+            document.getElementById('totalUsers').textContent = totalUsers;
+            document.getElementById('todayRecipes').textContent = todayRecipes;
+            document.getElementById('pendingRecipes').textContent = pendingRecipes;
+        }
+        
+        function loadRecipesForAdmin(filterType) {
+            let filteredRecipes = [];
+            let title = '';
+            
+            if (filterType === 'all') {
+                filteredRecipes = recipes;
+                title = 'Tüm Tarifler';
+            } else if (filterType === 'pending') {
+                filteredRecipes = recipes.filter(recipe => !recipe.approved);
+                title = 'Onay Bekleyen Tarifler';
+            }
+            
+            recipesListAdmin.innerHTML = '';
+            
+            if (filteredRecipes.length === 0) {
+                recipesListAdmin.innerHTML = `<p style="text-align: center; color: #666; padding: 20px;">${title} bulunamadı.</p>`;
+                return;
+            }
+            
+            filteredRecipes.forEach(recipe => {
+                const recipeItem = document.createElement('div');
+                recipeItem.className = 'recipe-item-admin';
+                recipeItem.innerHTML = `
+                    <div>
+                        <h4>${recipe.title}</h4>
+                        <div style="display: flex; gap: 15px; font-size: 0.9rem; color: #777; flex-wrap: wrap;">
+                            <span>${getCategoryName(recipe.category)}</span>
+                            <span>${recipe.date}</span>
+                            <span>${recipe.approved ? '<span style="color:green;">Onaylı</span>' : '<span style="color:orange;">Onay Bekliyor</span>'}</span>
+                            <span>${recipe.author}</span>
+                        </div>
+                    </div>
+                    <div class="recipe-actions">
+                        ${!recipe.approved ? `<button class="recipe-action-btn approve-recipe-btn" data-id="${recipe.id}">Onayla</button>` : ''}
+                        <button class="recipe-action-btn delete-recipe-btn" data-id="${recipe.id}">Sil</button>
+                    </div>
+                `;
+                
+                recipesListAdmin.appendChild(recipeItem);
+            });
+            
+            // Onayla butonları
+            document.querySelectorAll('.approve-recipe-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const recipeId = parseInt(this.getAttribute('data-id'));
+                    approveRecipe(recipeId);
+                });
+            });
+            
+            // Sil butonları
+            document.querySelectorAll('.delete-recipe-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const recipeId = parseInt(this.getAttribute('data-id'));
+                    if (confirm('Bu tarifi silmek istediğinize emin misiniz?')) {
+                        deleteRecipe(recipeId);
+                        loadRecipesForAdmin(filterType);
+                        updateAdminStats();
+                        loadRecipes();
+                    }
+                });
+            });
+        }
+        
+        function approveRecipe(recipeId) {
+            const recipeIndex = recipes.findIndex(r => r.id === recipeId);
+            if (recipeIndex !== -1) {
+                recipes[recipeIndex].approved = true;
+                localStorage.setItem('tribal_recipes', JSON.stringify(recipes));
+                showNotification('Tarif onaylandı!', 'success');
+                loadRecipesForAdmin('pending');
+                updateAdminStats();
+                loadRecipes();
+            }
+        }
+        
+        function loadUsersForAdmin(filterType) {
+            let filteredUsers = [];
+            let title = '';
+            
+            if (filterType === 'all') {
+                filteredUsers = users;
+                title = 'Tüm Kullanıcılar';
+            } else if (filterType === 'admins') {
+                filteredUsers = users.filter(user => user.isAdmin);
+                title = 'Admin Kullanıcılar';
+            }
+            
+            usersListAdmin.innerHTML = '';
+            
+            if (filteredUsers.length === 0) {
+                usersListAdmin.innerHTML = `<p style="text-align: center; color: #666; padding: 20px;">${title} bulunamadı.</p>`;
+                return;
+            }
+            
+            filteredUsers.forEach(user => {
+                const userItem = document.createElement('div');
+                userItem.className = 'user-item';
+                userItem.innerHTML = `
+                    <div style="display: flex; align-items: center;">
+                        <div class="user-avatar-small">${user.avatar}</div>
+                        <div class="user-details">
+                            <div class="user-name">${user.name}</div>
+                            <div class="user-email">${user.email}</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <span class="user-role ${user.isAdmin ? 'admin' : ''}">
+                            ${user.isAdmin ? 'ADMIN' : 'KULLANICI'}
+                        </span>
+                        <span style="font-size: 0.9rem; color: #666;">
+                            ${user.recipeCount} tarif
+                        </span>
+                        ${!user.isAdmin ? `<button class="btn btn-success btn-small make-admin-btn" data-id="${user.id}">Admin Yap</button>` : ''}
+                        ${user.id !== 1 && user.id !== currentUser.id ? `<button class="btn btn-danger btn-small delete-user-btn" data-id="${user.id}">Sil</button>` : ''}
+                    </div>
+                `;
+                
+                usersListAdmin.appendChild(userItem);
+            });
+            
+            // Admin yap butonları
+            document.querySelectorAll('.make-admin-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const userId = parseInt(this.getAttribute('data-id'));
+                    if (confirm('Bu kullanıcıyı admin yapmak istediğinize emin misiniz?')) {
+                        makeUserAdmin(userId);
+                    }
+                });
+            });
+            
+            // Kullanıcı sil butonları
+            document.querySelectorAll('.delete-user-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const userId = parseInt(this.getAttribute('data-id'));
+                    if (confirm('Bu kullanıcıyı silmek istediğinize emin misiniz?')) {
+                        deleteUser(userId);
+                    }
+                });
+            });
+        }
+        
+        function makeUserAdmin(userId) {
+            const userIndex = users.findIndex(u => u.id === userId);
+            if (userIndex !== -1) {
+                users[userIndex].isAdmin = true;
+                localStorage.setItem('tribal_users', JSON.stringify(users));
+                showNotification('Kullanıcı admin yapıldı!', 'success');
+                loadUsersForAdmin('all');
+            }
+        }
+        
+        function deleteUser(userId) {
+            // Ana admini (Fadime Aydemir) silmeyi engelle
+            if (userId === 1) {
+                showNotification('Ana admin hesabı silinemez!', 'error');
+                return;
+            }
+            
+            // Kullanıcıyı sil
+            users = users.filter(user => user.id !== userId);
+            localStorage.setItem('tribal_users', JSON.stringify(users));
+            
+            // Kullanıcının tariflerini sil
+            recipes = recipes.filter(recipe => recipe.authorId !== userId);
+            localStorage.setItem('tribal_recipes', JSON.stringify(recipes));
+            
+            showNotification('Kullanıcı başarıyla silindi!', 'success');
+            loadUsersForAdmin('all');
+            updateAdminStats();
+            loadRecipes();
+        }
+        
+        function loadSiteSettingsForm() {
+            document.getElementById('siteTitle').value = siteSettings.siteTitle;
+            document.getElementById('siteSlogan').value = siteSettings.siteSlogan;
+            document.getElementById('adminEmail').value = siteSettings.adminEmail;
+            document.getElementById('maxRecipesPerPage').value = siteSettings.maxRecipesPerPage;
+            document.getElementById('autoApproveRecipes').checked = siteSettings.autoApproveRecipes;
+            document.getElementById('allowUserRegistration').checked = siteSettings.allowUserRegistration;
+        }
+        
+        function saveSiteSettings() {
+            siteSettings = {
+                siteTitle: document.getElementById('siteTitle').value,
+                siteSlogan: document.getElementById('siteSlogan').value,
+                adminEmail: document.getElementById('adminEmail').value,
+                maxRecipesPerPage: parseInt(document.getElementById('maxRecipesPerPage').value),
+                autoApproveRecipes: document.getElementById('autoApproveRecipes').checked,
+                allowUserRegistration: document.getElementById('allowUserRegistration').checked
+            };
+            
+            localStorage.setItem('tribal_settings', JSON.stringify(siteSettings));
+            
+            // Site başlığını güncelle
+            document.querySelector('.logo-text h1').textContent = siteSettings.siteTitle;
+            document.querySelector('.footer-logo h3').textContent = siteSettings.siteTitle;
+            document.title = `${siteSettings.siteTitle} - Fadime Aydemir'in Lezzet Dünyası`;
+            
+            showNotification('Site ayarları kaydedildi!', 'success');
+        }
+        
+        function updatePageTitle() {
+            document.title = `${siteSettings.siteTitle} - Fadime Aydemir'in Lezzet Dünyası`;
+        }
+        
+        function clearAllData() {
+            localStorage.clear();
+            recipes = [];
+            users = [];
+            siteSettings = {};
+            
+            // Varsayılan verileri tekrar yükle
+            initializeSampleUsers();
+            initializeSampleRecipes();
+            loadDataFromStorage();
+            
+            // Kullanıcıyı çıkış yaptır
+            logoutUser();
+            
+            // Sayfayı yenile
+            setTimeout(() => {
+                location.reload();
+            }, 1000);
+        }
+        
+        function exportData() {
+            const data = {
+                users: users,
+                recipes: recipes,
+                settings: siteSettings,
+                exportDate: new Date().toISOString()
+            };
+            
+            const dataStr = JSON.stringify(data, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            
+            const exportFileDefaultName = `tribal-mutfak-backup-${new Date().toISOString().split('T')[0]}.json`;
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+            
+            showNotification('Veriler başarıyla dışa aktarıldı!', 'success');
+        }
+        
+        function resetToDefault() {
+            if (confirm('Tüm verileri varsayılan ayarlara döndürmek istediğinize emin misiniz? Bu işlem mevcut tüm verileri silecektir!')) {
+                clearAllData();
+            }
+        }
+        
+        // ===== DİĞER FONKSİYONLAR =====
+        function toggleMobileMenu() {
+            navMenu.classList.toggle('active');
+        }
+        
+        function showNotification(message, type) {
+            // Önceki bildirimleri temizle
+            notificationArea.innerHTML = '';
+            
+            // Yeni bildirim oluştur
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            
+            notificationArea.appendChild(notification);
+            
+            // 5 saniye sonra kaldır
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.parentNode.removeChild(notification);
+                }
+            }, 5000);
+        }
+        
+        // List item kaldırma işlevselliği
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('remove-item-btn')) {
+                const listItem = e.target.parentElement;
+                const list = listItem.parentElement;
+                
+                if (list.children.length > 1) {
+                    list.removeChild(listItem);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
